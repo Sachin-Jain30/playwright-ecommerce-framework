@@ -3,8 +3,9 @@ class ProductPage {
 constructor(page){
 
 this.page = page
-this.addToCart = page.locator('[data-test="add-to-cart-sauce-labs-backpack"]')
-this.cartIcon = page.locator('.shopping_cart_link')
+this.addToCart = page.locator('[data-test="inventory-item-name"]')
+//this.cartIcon = page.locator('.shopping_cart_link')
+this.cartButton = '.shopping_cart_link'; // Keep as string selector
 
 }
 
@@ -16,7 +17,8 @@ await this.addToCart.click()
 
 async openCart(){
 
-await this.page.click(this.cartIcon)
+//await this.page.click(this.cartIcon)
+await this.page.click(this.cartButton); // Now passing string
 
 }
 
